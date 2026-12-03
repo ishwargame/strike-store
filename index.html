@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Strike Network | Minecraft Survival Server</title>
   <meta name="description" content="Join Strike Network, the #1 Minecraft Survival server. Play at play.strikenetwork.fun">
+  <meta property="og:title" content="Strike Network | Minecraft Survival Server">
+  <meta property="og:description" content="The #1 Minecraft Survival server. Join now at play.strikenetwork.fun">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/strike-network/logo.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1aa7ff">
   <link rel="icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -78,7 +84,7 @@
     .logo { display: flex; align-items: center; gap: 10px; font-family: 'Press Start 2P', monospace; font-size: 13px; }
     .logo img { height: 44px; width: 44px; object-fit: contain; border-radius: 8px; }
     .logo span { color: var(--blue); }
-    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
     .nav-links a { color: var(--muted); font-weight: 600; font-size: 14px; transition: .2s; }
     .nav-links a:hover { color: var(--cyan); }
     .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 26px; cursor: pointer; }
@@ -136,12 +142,20 @@
     .status-pill {
       display: inline-flex; align-items: center; gap: 10px;
       background: var(--panel); border: 1px solid var(--border);
-      padding: 8px 18px; border-radius: 999px; font-size: 14px; margin-bottom: 36px;
+      padding: 8px 18px; border-radius: 999px; font-size: 14px; margin-bottom: 16px;
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
     .dot.online { background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite; }
     .dot.offline { background: #f43f5e; }
     @keyframes pulse { 50% { opacity: .4; } }
+
+    .server-info {
+      display: none; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px;
+    }
+    .info-chip {
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--muted);
+    }
 
     .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
@@ -179,6 +193,12 @@
       content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--border);
     }
     .bg-alt::before { top: 0; } .bg-alt::after { bottom: 0; }
+
+    /* How to join */
+    .step { text-align: left; }
+    .step-num { font-family: 'Press Start 2P', monospace; font-size: 22px; color: var(--gold); margin-bottom: 16px; }
+    .step h3 { margin-bottom: 12px; }
+    .step p strong { color: var(--cyan); }
 
     /* Coming soon */
     .soon-badge {
@@ -222,499 +242,4 @@
     .rank-top {
       display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px;
       background: var(--c); color: #03122e; padding: 5px 12px; border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .rank-note { text-align: center; color: var(--muted); margin-top: 34px; }
-
-    /* News */
-    .news-date { color: var(--gold); font-size: 13px; font-weight: 600; margin-bottom: 10px; }
-    .card h3.news-title { font-size: 12px; line-height: 1.7; }
-    .read-more { display: inline-block; margin-top: 16px; color: var(--cyan); font-weight: 700; font-size: 14px; }
-
-    /* Rules */
-    .rules { max-width: 800px; margin: 0 auto; display: grid; gap: 14px; }
-    .rule {
-      display: flex; gap: 18px; align-items: flex-start;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px;
-      transition: .3s;
-    }
-    .rule:hover { border-color: var(--blue); }
-    .rule .n { font-family: 'Press Start 2P', monospace; color: var(--gold); font-size: 14px; min-width: 40px; padding-top: 4px; }
-    .rule h4 { font-size: 16px; margin-bottom: 4px; }
-    .rule p { color: var(--muted); font-size: 15px; }
-
-    /* YouTube */
-    .yt-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap;
-      background: linear-gradient(135deg, var(--panel-2), #2a0a14);
-      border: 1px solid rgba(255, 0, 51, .35); border-radius: 20px;
-      padding: 50px 40px; position: relative; overflow: hidden;
-    }
-    .yt-box::before {
-      content: ""; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px;
-      background: radial-gradient(circle, rgba(255, 0, 51, .25), transparent 70%);
-      pointer-events: none;
-    }
-    .yt-icon { font-size: 70px; line-height: 1; }
-    .yt-text { flex: 1; min-width: 260px; }
-    .yt-text h2 { font-size: clamp(15px, 2.4vw, 22px); margin-bottom: 14px; }
-    .yt-text p { color: #c5d6f5; max-width: 520px; }
-    .yt-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-    .yt-chip {
-      background: rgba(255, 255, 255, .08); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--text);
-    }
-
-    /* Discord CTA */
-    .cta-box {
-      text-align: center; padding: 64px 30px; border-radius: 20px; position: relative; overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(95, 212, 255, .25), transparent 60%),
-        linear-gradient(135deg, var(--panel-2), var(--deep));
-      border: 1px solid rgba(95, 212, 255, .35);
-    }
-    .cta-box h2 { font-size: clamp(15px, 2.4vw, 22px); margin-bottom: 16px; }
-    .cta-box p { color: #c5d6f5; margin: 0 auto 30px; max-width: 560px; }
-    .cta-box .btn-primary { background: #5865f2; border-color: rgba(255,255,255,.2); box-shadow: 0 8px 25px rgba(88, 101, 242, .4); }
-    .cta-box .btn-primary:hover { box-shadow: 0 12px 34px rgba(88, 101, 242, .6); }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 60px 0 30px; background: var(--bg-2); }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
-    footer h4 { font-family: 'Press Start 2P', monospace; font-size: 11px; margin-bottom: 18px; color: var(--gold); }
-    footer ul { list-style: none; }
-    footer li { margin-bottom: 10px; }
-    footer li a { color: var(--muted); font-size: 15px; transition: .2s; }
-    footer li a:hover { color: var(--cyan); }
-    footer p { color: var(--muted); font-size: 15px; max-width: 360px; }
-    .copyright { text-align: center; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 24px; }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(120px);
-      background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #03122e; font-weight: 800;
-      padding: 14px 26px; border-radius: 10px; transition: .4s; z-index: 200;
-      box-shadow: 0 10px 30px rgba(0,0,0,.4); max-width: 90vw; text-align: center;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* Reveal animation */
-    .reveal { opacity: 0; transform: translateY(30px); transition: .8s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .grid-3, .stats, .rank-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 720px) {
-      section { padding: 70px 0; }
-      .nav-links {
-        position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0;
-        background: var(--panel); border-bottom: 1px solid var(--border);
-        max-height: 0; overflow: hidden; transition: max-height .3s;
-      }
-      .nav-links.open { max-height: 600px; }
-      .nav-links li a { display: block; padding: 16px 24px; }
-      .menu-toggle { display: block; }
-      .nav-cta { display: none; }
-      .grid-3, .stats, .rank-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .ip-box { flex-direction: column; padding: 18px; gap: 14px; }
-      .ip-box button { width: 100%; }
-      .yt-box { flex-direction: column; text-align: center; padding: 36px 22px; }
-      .yt-text p { margin: 0 auto; }
-      .yt-chips { justify-content: center; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ============ NAVBAR ============ -->
-  <nav>
-    <div class="container nav-inner">
-      <a href="#home" class="logo">
-        <img src="logo.png" alt="Strike Network logo" onerror="this.style.display='none'">
-        <span>STRIKE</span>NET
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#survival">Survival</a></li>
-        <li><a href="#store">Store</a></li>
-        <li><a href="#ranks">Ranks</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a href="#rules">Rules</a></li>
-        <li><a href="#youtube">YouTube</a></li>
-      </ul>
-      <a href="#" class="btn btn-primary nav-cta" data-discord>Discord</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-    </div>
-  </nav>
-
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="home">
-    <div class="container">
-      <img src="logo.png" alt="Strike Network" class="hero-logo" onerror="this.style.display='none'">
-      <span class="hero-badge">⚡ Survival is LIVE now!</span>
-      <h1><span class="gradient-text">STRIKE NETWORK</span></h1>
-      <p class="lead">
-        The #1 Minecraft Survival server. Build your base, make friends,
-        trade with players and rule the world. Join the strike!
-      </p>
-
-      <div class="ip-box">
-        <code data-ip>play.strikenetwork.fun</code>
-        <button class="btn btn-primary" id="copyIp">📋 Copy IP</button>
-      </div>
-
-      <div class="status-pill">
-        <span class="dot" id="statusDot"></span>
-        <span id="statusText">Checking status...</span>
-      </div>
-
-      <div class="hero-buttons">
-        <a href="#survival" class="btn btn-primary">▶ Explore Survival</a>
-        <a href="#" class="btn btn-ghost" data-discord>💬 Join Discord</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><div class="num" id="onlineCount">0</div><div class="label">Players Online</div></div>
-        <div class="stat"><div class="num">SURVIVAL</div><div class="label">Game Mode</div></div>
-        <div class="stat"><div class="num soon">SOON</div><div class="label">Store</div></div>
-        <div class="stat"><div class="num soon">SOON</div><div class="label">Ranks</div></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============ SURVIVAL ============ -->
-  <section id="survival">
-    <div class="container">
-      <h2 class="section-title reveal">SURVIVAL <span class="gradient-text">MODE</span></h2>
-      <p class="section-sub reveal">Our flagship game mode. Survive the night, build your empire and dominate the server.</p>
-
-      <div class="grid grid-3">
-        <div class="card reveal"><div class="icon">⛏️</div><h3>NATURAL WORLD</h3><p>Explore a vast, untouched world full of caves, biomes, villages and hidden treasures.</p><span class="feature-tag">Fresh world • Fair start</span></div>
-        <div class="card reveal"><div class="icon">🏠</div><h3>LAND CLAIMS</h3><p>Protect your base and builds with land claims so nobody can grief your hard work.</p><span class="feature-tag">Secure your builds</span></div>
-        <div class="card reveal"><div class="icon">💰</div><h3>ECONOMY</h3><p>Earn money by mining, farming and trading. Buy, sell and make deals with other players.</p><span class="feature-tag">Player-driven market</span></div>
-        <div class="card reveal"><div class="icon">📜</div><h3>QUESTS & REWARDS</h3><p>Complete daily quests and events to earn rewards and climb the leaderboards.</p><span class="feature-tag">Daily rewards</span></div>
-        <div class="card reveal"><div class="icon">🛡️</div><h3>ACTIVE STAFF</h3><p>Our moderators are online to help, resolve issues quickly and keep the server fair.</p><span class="feature-tag">Fair play guaranteed</span></div>
-        <div class="card reveal"><div class="icon">🎉</div><h3>EVENTS</h3><p>Weekly events, PvP tournaments and community competitions with exciting prizes.</p><span class="feature-tag">Every week</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ STORE (COMING SOON) ============ -->
-  <section id="store" class="bg-alt">
-    <div class="container">
-      <h2 class="section-title reveal">THE <span class="gradient-text">STORE</span></h2>
-      <p class="section-sub reveal">Support the server and get exclusive perks. Stay tuned for launch!</p>
-
-      <div class="card soon-card reveal">
-        <div class="big-icon">🛒</div>
-        <span class="soon-badge">COMING SOON</span>
-        <h3>STORE LAUNCHING SOON</h3>
-        <p>Our store is being prepared. Join our Discord to get notified the moment it opens and grab early-bird discounts!</p>
-        <div style="margin-top: 30px;">
-          <a href="#" class="btn btn-primary" data-discord>Get Notified on Discord</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ RANKS ============ -->
-  <section id="ranks">
-    <div class="container">
-      <h2 class="section-title reveal">SERVER <span class="gradient-text">RANKS</span></h2>
-      <p class="section-sub reveal">Unlock special perks, kits and status on Strike Network. Prices in INR (₹) and USD ($).</p>
-
-      <div class="rank-grid">
-
-        <div class="rank-card reveal" style="--c:#FFFF55">
-          <div class="rank-name">ADVENTURER</div>
-          <div class="rank-price">₹29</div>
-          <div class="rank-usd">$0.33</div>
-          <ul>
-            <li>Adventurer kit</li>
-            <li>Colored name tag</li>
-            <li>Extra home slots</li>
-          </ul>
-          <span class="btn btn-disabled">Coming Soon</span>
-        </div>
-
-        <div class="rank-card reveal" style="--c:#55FF55">
-          <div class="rank-name">KNIGHT</div>
-          <div class="rank-price">₹59</div>
-          <div class="rank-usd">$0.67</div>
-          <ul>
-            <li>Everything in Adventurer</li>
-            <li>Knight kit</li>
-            <li>More home slots</li>
-          </ul>
-          <span class="btn btn-disabled">Coming Soon</span>
-        </div>
-
-        <div class="rank-card reveal" style="--c:#FFAA00">
-          <div class="rank-name">CHAMPION</div>
-          <div class="rank-price">₹99</div>
-          <div class="rank-usd">$1.12</div>
-          <ul>
-            <li>Everything in Knight</li>
-            <li>Champion kit</li>
-            <li>Priority queue access</li>
-          </ul>
-          <span class="btn btn-disabled">Coming Soon</span>
-        </div>
-
-        <div class="rank-card reveal" style="--c:#FF5555">
-          <div class="rank-name">HERO</div>
-          <div class="rank-price">₹129</div>
-          <div class="rank-usd">$1.46</div>
-          <ul>
-            <li>Everything in Champion</li>
-            <li>Hero kit</li>
-            <li>Custom particle effects</li>
-          </ul>
-          <span class="btn btn-disabled">Coming Soon</span>
-        </div>
-
-        <div class="rank-card reveal" style="--c:#FF55FF">
-          <div class="rank-name">MYTHIC</div>
-          <div class="rank-price">₹199</div>
-          <div class="rank-usd">$2.25</div>
-          <ul>
-            <li>Everything in Hero</li>
-            <li>Mythic kit</li>
-            <li>Exclusive cosmetics</li>
-          </ul>
-          <span class="btn btn-disabled">Coming Soon</span>
-        </div>
-
-        <div class="rank-card reveal" style="--c:#55FFFF">
-          <span class="rank-top">TOP TIER</span>
-          <div class="rank-name">LEGEND</div>
-          <div class="rank-price">₹299</div>
-          <div class="rank-usd">$3.38</div>
-          <ul>
-            <li>Everything in Mythic</li>
-            <li>Legend kit</li>
-            <li>Legend crown tag</li>
-            <li>Unlimited home slots</li>
-          </ul>
-          <span class="btn btn-disabled">Coming Soon</span>
-        </div>
-
-      </div>
-
-      <p class="rank-note reveal">Store launching soon. Join our Discord to get notified when ranks go live!</p>
-    </div>
-  </section>
-
-  <!-- ============ NEWS ============ -->
-  <section id="news" class="bg-alt">
-    <div class="container">
-      <h2 class="section-title reveal">LATEST <span class="gradient-text">NEWS</span></h2>
-      <p class="section-sub reveal">Updates, announcements and events from the Strike Network team.</p>
-
-      <div class="grid grid-3">
-        <article class="card reveal">
-          <div class="news-date">SURVIVAL LAUNCHED</div>
-          <h3 class="news-title">Survival Server is Now Live!</h3>
-          <p>Our Survival server is officially open. Join at play.strikenetwork.fun and start your journey.</p>
-          <a href="#" class="read-more" data-discord>Join now →</a>
-        </article>
-        <article class="card reveal">
-          <div class="news-date">UPCOMING</div>
-          <h3 class="news-title">Store Launching Soon</h3>
-          <p>Our online store is in the works. Stay updated on Discord for the launch date and discounts.</p>
-          <a href="#" class="read-more" data-discord>Get updates →</a>
-        </article>
-        <article class="card reveal">
-          <div class="news-date">UPCOMING</div>
-          <h3 class="news-title">Ranks Coming Soon</h3>
-          <p>VIP ranks from Adventurer to Legend with exclusive perks are being prepared. Stay tuned!</p>
-          <a href="#" class="read-more" data-discord>Get updates →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ RULES ============ -->
-  <section id="rules">
-    <div class="container">
-      <h2 class="section-title reveal">SERVER <span class="gradient-text">RULES</span></h2>
-      <p class="section-sub reveal">Keep it fair and fun for everyone. Breaking rules may result in a ban.</p>
-
-      <div class="rules">
-        <div class="rule reveal"><span class="n">01</span><div><h4>Be Respectful</h4><p>No harassment, hate speech or toxic behavior toward players or staff.</p></div></div>
-        <div class="rule reveal"><span class="n">02</span><div><h4>No Cheating or Hacking</h4><p>X-Ray, Killaura, Fly and any other client modifications are strictly prohibited.</p></div></div>
-        <div class="rule reveal"><span class="n">03</span><div><h4>No Exploiting Bugs</h4><p>Report bugs to staff immediately. Abusing them will result in punishment.</p></div></div>
-        <div class="rule reveal"><span class="n">04</span><div><h4>No Griefing</h4><p>Do not destroy or steal from other players' builds or claims.</p></div></div>
-        <div class="rule reveal"><span class="n">05</span><div><h4>No Advertising</h4><p>Promoting other servers, websites or products is not allowed.</p></div></div>
-        <div class="rule reveal"><span class="n">06</span><div><h4>Keep Chat Clean</h4><p>No spam, excessive caps or inappropriate language. Keep it friendly.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ YOUTUBE ============ -->
-  <section id="youtube" class="bg-alt">
-    <div class="container">
-      <h2 class="section-title reveal">OUR <span class="gradient-text">YOUTUBE</span></h2>
-      <p class="section-sub reveal">Gameplay, server updates, tutorials and events. Subscribe so you never miss a video!</p>
-
-      <div class="yt-box reveal">
-        <div class="yt-icon">▶️</div>
-        <div class="yt-text">
-          <h2>Subscribe to ISU Gaming</h2>
-          <p>Watch Strike Network gameplay, survival tips, server updates and giveaways. Hit subscribe and turn on notifications!</p>
-          <div class="yt-chips">
-            <span class="yt-chip">🎮 Gameplay</span>
-            <span class="yt-chip">📢 Updates</span>
-            <span class="yt-chip">🎁 Giveaways</span>
-          </div>
-        </div>
-        <a href="#" class="btn btn-youtube" data-youtube>▶ Subscribe on YouTube</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DISCORD CTA ============ -->
-  <section>
-    <div class="container">
-      <div class="cta-box reveal">
-        <h2>JOIN THE <span class="gradient-text">STRIKE SQUAD</span></h2>
-        <p>Join our Discord for announcements, support, giveaways and to meet the community. Be the first to know when the store and ranks open!</p>
-        <a href="#" class="btn btn-primary" data-discord>💬 Join Our Discord</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="logo" style="margin-bottom:16px">
-            <img src="logo.png" alt="" onerror="this.style.display='none'">
-            <span>STRIKE</span>NET
-          </div>
-          <p>The #1 Minecraft Survival server. Fair play, active staff and new content every week.</p>
-        </div>
-        <div>
-          <h4>QUICK LINKS</h4>
-          <ul>
-            <li><a href="#survival">Survival</a></li>
-            <li><a href="#store">Store</a></li>
-            <li><a href="#ranks">Ranks</a></li>
-            <li><a href="#news">News</a></li>
-            <li><a href="#rules">Rules</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>COMMUNITY</h4>
-          <ul>
-            <li><a href="#" data-discord>Discord</a></li>
-            <li><a href="#" data-youtube>YouTube</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright">© <span id="year"></span> Strike Network. Not affiliated with Mojang or Microsoft.</div>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast">IP copied to clipboard!</div>
-
-  <script>
-    // ============ SERVER CONFIG ============
-    const CONFIG = {
-      ip: 'play.strikenetwork.fun',
-      discord: 'https://discord.com/invite/H6c987mPr2',
-      youtube: 'https://youtube.com/@isugamingop'
-    };
-
-    // Fill IP & links
-    document.querySelectorAll('[data-ip]').forEach(el => el.textContent = CONFIG.ip);
-    document.querySelectorAll('[data-discord]').forEach(el => {
-      el.href = CONFIG.discord;
-      el.target = '_blank';
-      el.rel = 'noopener';
-    });
-    document.querySelectorAll('[data-youtube]').forEach(el => {
-      el.href = CONFIG.youtube;
-      el.target = '_blank';
-      el.rel = 'noopener';
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Toast helper
-    const toast = document.getElementById('toast');
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    // Copy IP
-    document.getElementById('copyIp').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(CONFIG.ip);
-        showToast('IP copied! Paste it in Minecraft ⚡');
-      } catch {
-        showToast('Server IP: ' + CONFIG.ip);
-      }
-    });
-
-    // Live server status (mcsrvstat.us, free API for Java servers)
-    async function loadStatus() {
-      const dot = document.getElementById('statusDot');
-      const text = document.getElementById('statusText');
-      const count = document.getElementById('onlineCount');
-      try {
-        const res = await fetch(`https://api.mcsrvstat.us/3/${CONFIG.ip}`);
-        const data = await res.json();
-        if (data.online) {
-          dot.className = 'dot online';
-          text.textContent = `Online • ${data.players.online} / ${data.players.max} players`;
-          animateNumber(count, data.players.online);
-        } else {
-          throw new Error('offline');
-        }
-      } catch {
-        dot.className = 'dot offline';
-        text.textContent = 'Server offline or status unavailable';
-        count.textContent = '0';
-      }
-    }
-
-    function animateNumber(el, target) {
-      let current = 0;
-      const step = Math.max(1, Math.ceil(target / 40));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) { current = target; clearInterval(timer); }
-        el.textContent = current.toLocaleString();
-      }, 30);
-    }
-
-    loadStatus();
-    setInterval(loadStatus, 60000);
-
-    // Mobile menu
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-    // Scroll reveal
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
-</body>
-</html>
+      margin-bottom: 
