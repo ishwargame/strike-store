@@ -1,12 +1,19 @@
+Server ko Java + Bedrock dono ke liye update kar diya hai. Neeche poori `index.html` hai. Isme Bedrock join steps, Bedrock port, FAQ, aur live status (Java + Bedrock) sab add hai.
+
+**Upload se pehle ye 2 cheezein check kar lo:**
+- `og:image` wali line mein `YOUR-USERNAME` apne GitHub username se badal do.
+- Bedrock port agar `19132` nahi hai, to code mein `const BEDROCK_PORT = 19132;` wali line mein sahi port daal do.
+
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Strike Network | Minecraft Survival Server</title>
-<meta name="description" content="Strike Network - Minecraft Survival server. Join now: play.strikenetwork.fun">
-<meta property="og:title" content="Strike Network - Minecraft Survival">
-<meta property="og:description" content="Join Strike Network Survival now: play.strikenetwork.fun">
+<title>Strike Network | Minecraft Java + Bedrock Survival Server</title>
+<meta name="description" content="Strike Network - Minecraft Java + Bedrock Survival server. Join now: play.strikenetwork.fun">
+<meta property="og:title" content="Strike Network - Java + Bedrock Survival">
+<meta property="og:description" content="Join Strike Network Survival on Java or Bedrock: play.strikenetwork.fun">
 <meta property="og:image" content="https://YOUR-USERNAME.github.io/strike-network/logo.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
@@ -72,13 +79,6 @@ a{color:inherit}
 .card h3{font-size:17px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
 
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:s}
-.step{background:var(--panel);border-radius:16px;padding:26px;border-left:4px solid var(--gold)}
-.step .n{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1a1200;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
-.step h3{font-size:17px;margin-bottom:8px}
-.step p{color:var(--muted);font-size:15px}
-
 /* Store */
 .store-box{max-width:520px;margin:0 auto;background:var(--panel);border:2px dashed var(--gold);border-radius:18px;padding:40px;text-align:center}
 .store-box p{color:var(--muted);margin:12px 0 0}
@@ -121,10 +121,10 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
 
 /* Floating button & toast */
 .float-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,212,255,.4);border:none;cursor:pointer;font-family:inherit;font-weight:800}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0d1b3d;border:1px solid var(--blue);padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:200;font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0d1b3d;border:1px solid var(--blue);padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:200;font-size:14px;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Reveal animation (sirf JS chalne par hide hota hai, taaki sections kabhi blank na rahein) */
+/* Reveal animation */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.visible{opacity:1;transform:none}
 .js .card.reveal.visible:hover,
@@ -155,7 +155,7 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
   <div class="container">
     <img class="logo" src="logo.png" alt="Strike Network">
     <h1>Survival is LIVE now!</h1>
-    <p class="lead">#1 Minecraft Survival Network. Abhi join karo aur apna survival shuru karo.</p>
+    <p class="lead">#1 Minecraft Java + Bedrock Survival Network. Abhi join karo aur apna survival shuru karo.</p>
 
     <div class="ip-box">
       <code>play.strikenetwork.fun</code>
@@ -165,7 +165,8 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
     <div><span class="status-pill"><span class="dot" id="dot"></span><span id="statusText">Checking...</span></span></div>
 
     <div class="chips">
-      <span class="chip">Version: <b id="ver">Java</b></span>
+      <span class="chip">Version: <b id="ver">Java + Bedrock</b></span>
+      <span class="chip">Bedrock Port: <b>19132</b></span>
       <span class="chip">MOTD: <b id="motd">Survival Server</b></span>
     </div>
 
@@ -193,7 +194,7 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
       <div class="card reveal"><div class="icon">🛡️</div><h3>Active Staff</h3><p>Staff team jaldi help karti hai aur problems solve karti hai.</p></div>
       <div class="card reveal"><div class="icon">🤝</div><h3>Friendly Community</h3><p>Naye players ka swagat hai. Dosto ke saath team banao.</p></div>
       <div class="card reveal"><div class="icon">🏠</div><h3>Build & Explore</h3><p>Apna base banao, world explore karo, aur apni kahani banao.</p></div>
-      <div class="card reveal"><div class="icon">⭐</div><h3>Ranks & Perks</h3><p>Ranks lekar server par extra perks paao.</p></div>
+      <div class="card reveal"><div class="icon">🌐</div><h3>Java + Bedrock</h3><p>Java aur Bedrock dono players ek saath join kar sakte hain.</p></div>
     </div>
   </div>
 </section>
@@ -201,12 +202,20 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
 <section id="join" class="section">
   <div class="container">
     <h2 class="section-title">HOW TO JOIN</h2>
-    <p class="section-sub">3 aasan steps mein server join karo</p>
-    <div class="steps">
-      <div class="step reveal"><div class="n">1</div><h3>Minecraft Java kholo</h3><p>Java Edition mein Minecraft version select karo.</p></div>
-      <div class="step reveal"><div class="n">2</div><h3>Multiplayer mein add karo</h3><p>Add Server par click karo aur IP paste karo: <b>play.strikenetwork.fun</b></p></div>
-      <div class="step reveal"><div class="n">3</div><h3>Join karo aur khelo</h3><p>Server select karke Join par click karo. Bas, ho gaya!</p></div>
+    <p class="section-sub">Java aur Bedrock dono se join karo</p>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon">☕</div>
+        <h3>Java Edition</h3>
+        <p>1. Minecraft Java kholo<br>2. Multiplayer &gt; Add Server<br>3. Server Address: <b>play.strikenetwork.fun</b><br>4. Join Server par click karo</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">📱</div>
+        <h3>Bedrock / Pocket Edition</h3>
+        <p>1. Minecraft kholo<br>2. Play &gt; Servers &gt; Add Server<br>3. Address: <b>play.strikenetwork.fun</b><br>4. Port: <b>19132</b><br>5. Save karke Join karo</p>
+      </div>
     </div>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin-top:20px">Note: Agar Bedrock port alag ho, to Discord par staff se confirm kar lo.</p>
   </div>
 </section>
 
@@ -284,7 +293,7 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
     <h2 class="section-title">RULES</h2>
     <p class="section-sub">Server par rules follow karna zaroori hai</p>
     <div class="rules">
-      <div class="rule reactive"><b>1. Be Respectful</b><span>Sabhi players ki respect karo.</span></div>
+      <div class="rule"><b>1. Be Respectful</b><span>Sabhi players ki respect karo.</span></div>
       <div class="rule"><b>2. No Cheating or Hacking</b><span>Cheat ya hacked client use karna mana hai.</span></div>
       <div class="rule"><b>3. No Exploiting Bugs</b><span>Bugs ko exploit mat karo, staff ko report karo.</span></div>
       <div class="rule"><b>4. No Griefing</b><span>Dusron ke build ya items ko nuksaan mat pahunchao.</span></div>
@@ -299,10 +308,10 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
     <h2 class="section-title">FAQ</h2>
     <p class="section-sub">Aksar pooche jaane wale sawal</p>
     <div class="faq">
-      <details><summary>Server ka IP kya hai?</summary><p>play.strikenetwork.fun (Java Edition)</p></details>
-      <details><summary>Kya ye Bedrock par chalta hai?</summary><p>Abhi server sirf Java Edition ke liye hai.</p></details>
+      <details><summary>Server ka IP kya hai?</summary><p>Java: <b>play.strikenetwork.fun</b><br>Bedrock: <b>play.strikenetwork.fun</b> | Port: <b>19132</b></p></details>
+      <details><summary>Kya ye Bedrock par chalta hai?</summary><p>Haan. Server Java aur Bedrock dono ko support karta hai.</p></details>
       <details><summary>Game mode kya hai?</summary><p>Sirf Survival mode.</p></details>
-      <details><summary>Ranks kaise lein?</summary><p>Ranks section mein rank choose karke Discord par Buy karo button dabao aur ticket kholo.</p></details>
+      <details><summary>Ranks kaise lein?</summary><p>Ranks section mein rank choose karke "Discord par Buy karo" button dabao aur ticket kholo.</p></details>
       <details><summary>Store kab aayega?</summary><p>Store abhi Coming Soon hai. Updates ke liye Discord join karo.</p></details>
     </div>
   </div>
@@ -335,8 +344,9 @@ footer{border-top:1px solid rgba(0,212,255,.15);padding:40px 0;margin-top:60px;c
     <div class="foot">
       <div>
         <strong style="color:var(--text)">STRIKE NETWORK</strong>
-        <p>Minecraft Survival Server</p>
+        <p>Minecraft Java + Bedrock Survival Server</p>
         <p>IP: play.strikenetwork.fun</p>
+        <p>Bedrock Port: 19132</p>
       </div>
       <div>
         <strong style="color:var(--text)">Quick Links</strong>
@@ -374,17 +384,18 @@ const io = ('IntersectionObserver' in window)
 document.querySelectorAll('.reveal').forEach(el => {
   if (io) io.observe(el); else el.classList.add('visible');
 });
-// Safety: 3 second baad sab visible (koi section kabhi blank na rahe)
 setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')), 3000);
 
 // Copy IP
 const IP = 'play.strikenetwork.fun';
+const BEDROCK_PORT = 19132; // Bedrock port (agar alag ho to yahan badlo)
+
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2600);
 }
 function fallbackCopy(text) {
   const ta = document.createElement('textarea');
@@ -399,7 +410,7 @@ function fallbackCopy(text) {
   return ok;
 }
 function copyIP() {
-  const done = () => toast('IP copied: ' + IP + ' ✅');
+  const done = () => toast('IP copied: ' + IP + ' ✅ (Bedrock Port: ' + BEDROCK_PORT + ')');
   const fail = () => toast('Copy nahi hua, IP manually copy karein');
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(IP).then(done).catch(() => fallbackCopy(IP) ? done() : fail());
@@ -408,39 +419,77 @@ function copyIP() {
   }
 }
 
-// Live server status (Java)
+// Live server status (Java + Bedrock)
 const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 async function getJSON(url) {
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) throw new Error(r.status);
   return r.json();
 }
-async function loadStatus() {
-  let d = null;
+async function fetchJava() {
   try {
-    d = await getJSON('https://api.mcsrvstat.us/3/' + IP);
+    return await getJSON('https://api.mcsrvstat.us/3/' + IP);
   } catch (e) {
     try {
       const m = await getJSON('https://api.mcstatus.io/v2/status/java/' + IP);
-      d = { online: m.online, players: m.players, version: m.version?.name_clean, motd: m.motd };
-    } catch (e2) { d = null; }
+      return { online: m.online, players: m.players, version: m.version?.name_clean, motd: m.motd };
+    } catch (e2) {
+      return null;
+    }
   }
+}
+async function fetchBedrock() {
+  const host = IP + ':' + BEDROCK_PORT;
+  try {
+    return await getJSON('https://api.mcsrvstat.us/bedrock/3/' + host);
+  } catch (e) {
+    try {
+      const m = await getJSON('https://api.mcstatus.io/v2/status/bedrock/' + host);
+      return { online: m.online, players: m.players, version: m.version?.name_clean, motd: m.motd };
+    } catch (e2) {
+      return null;
+    }
+  }
+}
+async function loadStatus() {
+  const [j, b] = await Promise.all([fetchJava(), fetchBedrock()]);
   const dot = document.getElementById('dot');
-  if (!d) {
+
+  if (!j && !b) {
     setText('statusText', 'Status check nahi hua');
     setText('players', '--');
+    setText('ver', 'Java + Bedrock');
     dot.className = 'dot';
     return;
   }
-  const online = !!d.online;
+
+  const jOn = !!(j && j.online);
+  const bOn = !!(b && b.online);
+  const online = jOn || bOn;
+
   dot.className = 'dot ' + (online ? 'on' : 'off');
   setText('statusText', online ? 'Server Online' : 'Server Offline');
-  setText('players', online ? (d.players?.online ?? 0) : 0);
-  setText('ver', d.version || 'Java');
-  setText('motd', [].concat(d.motd?.clean || []).join(' ').trim() || 'Survival Server');
+
+  // Geyser setup mein players same ho sakte hain, isliye double count se bachne ke liye Java ko prefer karte hain
+  let p = 0;
+  if (jOn) p = j.players?.online ?? 0;
+  else if (bOn) p = b.players?.online ?? 0;
+  setText('players', online ? p : 0);
+
+  const ver = [jOn && (j.version || 'Java'), bOn && (b.version || 'Bedrock')].filter(Boolean).join(' / ');
+  setText('ver', ver || 'Java + Bedrock');
+
+  const motd = [].concat((jOn && j.motd?.clean) || (bOn && b.motd?.clean) || []).join(' ').trim();
+  setText('motd', motd || 'Survival Server');
 }
 loadStatus();
 setInterval(loadStatus, 60000);
 </script>
 </body>
 </html>
+```
+
+**Upload ke baad:**
+- GitHub repo mein purani `index.html` replace karo aur `logo.png` same root folder mein rakho.
+- 1-2 minute baad site kholo aur **Ctrl+F5** dabao.
+- Agar Bedrock port alag hai, to `19132` teen jagah dikhega (chip, join card, footer) aur ek jagah JS mein (`const BEDROCK_PORT = 19132;`) — sab jagah same port daal dena.
