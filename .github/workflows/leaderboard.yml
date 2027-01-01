@@ -25,10 +25,11 @@ jobs:
       - run: pip install pymysql==1.1.1
       - run: python export.py
         env:
-          DB_HOST: ${{ secrets.DB_HOST }}
-          DB_USER: ${{ secrets.DB_USER }}
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          DB_NAME: ${{ secrets.DB_NAME }}
+             $host = "148.113.13.227";
+             $port = 3306;
+             $name = "s5047_New";
+             $user = "u5047_w9hPYI7X8Q";
+             $pass = .s2n8XJ!PNg73+8sZG=R1vbj
       - run: mkdir _site && cp index.html leaderboard.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
