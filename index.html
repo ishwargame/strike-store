@@ -353,6 +353,19 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reveal:not(.in){opacity:1;transform:none}
 }
+body.paged main>section:not(.show){display:none}
+body.paged main>section.show:not(#top){min-height:100vh;padding-top:6rem}
+/* menu links always visible at the top */
+.burger,#mobileNav,#navbar.open #mobileNav{display:none}
+#navbar{background:rgba(3,8,44,.94)}
+@media(max-width:1023px){
+.nav-in{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:6px}
+.nav-links{display:flex;order:3;width:100%;flex-wrap:wrap;justify-content:center;gap:2px}
+.nav-links a{font-size:.72rem;letter-spacing:.08em;padding:6px 8px}
+body.paged main>section.show:not(#top){padding-top:10rem}
+body.paged #top .hero-in{padding-top:170px}
+html{scroll-padding-top:9rem}
+}
 </style>
 </head>
 <body>
@@ -698,7 +711,7 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
 
   var DISCORD = "https://discord.com/invite/H6c987mPr2";
   var INVITE = "H6c987mPr2";
-  var LB_ENDPOINT = (window.VITE_LEADERBOARD_ENDPOINT || "leaderboard.php");
+  var LB_ENDPOINT = (window.VITE_LEADERBOARD_ENDPOINT || "leaderboard.json");
   var LB_LABEL = LB_ENDPOINT.split("?")[0].split("/").filter(Boolean).pop() || LB_ENDPOINT;
 
   var BOLT = '<svg viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path d="M145 10 30 145h65L75 230l135-135h-70l20-85Z"/></svg>';
@@ -716,8 +729,8 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
 
   var BOARD = [
     { title: "Top Kills", unit: "kills", rows: [["isuPlayz",10],["Thunder_Lord0",10],["MockFox3829",4],["hdhdheu",3],["paganmin",1],["original_og2019",1],["anshsharma01",1],["ireyyboii",1],["infernoo",1],["jhatuop",1]] },
-    { title: "Top Money", unit: "coins", rows: [["paganmin",685954],["babu",296938],["infernoo",140195],["AAYAN_98",139239],["isuPlayz",131008],["saiymon_09",127601],["wanted9230",114068],["Its_Zero90",57653],["PE_Bhavygaming44",51358],["itspredatormc1",50046]] },
-    { title: "Top Playtime", unit: "hours", rows: [["saiymon_09",18],["isuPlayz",17],["infernoo",6],["wanted9230",4],["ireyyboii",4],["AAYAN_98",3],["justsv86",3],["anshsharma01",2],["babu",2],["aadu",2]] },
+    { title: "Top Money", unit: "coins", rows: [["paganmin",685954],["babu",296938],["AAYAN_98",139239],["isuPlayz",130055],["saiymon_09",127601],["wanted9230",114068],["infernoo",100395],["Its_Zero90",57653],["PE_Bhavygaming44",51358],["itspredatormc1",50046]] },
+    { title: "Top Playtime", unit: "hours", rows: [["saiymon_09",18],["isuPlayz",17],["infernoo",5],["wanted9230",4],["ireyyboii",4],["AAYAN_98",3],["justsv86",3],["anshsharma01",2],["babu",2],["aadu",2]] },
     { title: "Most Deaths", unit: "deaths", rows: [["isuPlayz",13],["DARKNESGAMERYT",12],["P4power",11],["saiymon_09",6],["wanted9230",5],["hdhdheu",5],["aadu",5],["ireyyboii",4],["jhatuop",4],["Ayu74u",4]] }
   ];
 
@@ -865,40 +878,6 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
     });
     return d;
   }
-  function pickIndex(len, weight, rng) {
-    var total = 0, i, w = [];
-    for (i = 0; i < len; i++) { w.push(weight(i)); total += w[i]; }
-    var roll = rng() * total;
-    for (i = 0; i < len; i++) { roll -= w[i]; if (roll <= 0) return i; }
-    return len - 1;
-  }
-  function advance(boards, showDeltas, rng) {
-    rng = rng || Math.random;
-    var next = clone(boards), deltas = {};
-    next.forEach(function (b) {
-      var rows = b.rows; if (!rows.length) return;
-      function bump(idx, amt) {
-        var name = rows[idx][0];
-        rows[idx] = [name, rows[idx][1] + amt];
-        (deltas[b.title] = deltas[b.title] || {})[name] = ((deltas[b.title] || {})[name] || 0) + amt;
-      }
-      if (b.unit === "kills") {
-        var ev = rng() < 0.35 ? 2 : 1;
-        for (var i = 0; i < ev; i++) bump(pickIndex(rows.length, function (i) { return 1 / (i + 1); }, rng), rng() < 0.22 ? 2 : 1);
-      } else if (b.unit === "coins") {
-        var ev2 = 2 + Math.floor(rng() * 3);
-        for (var j = 0; j < ev2; j++) bump(pickIndex(rows.length, function (i) { return 1 / Math.sqrt(i + 1); }, rng), 400 + Math.floor(rng() * 2600));
-      } else if (b.unit === "hours") {
-        if (rng() < 0.6) bump(pickIndex(rows.length, function (i) { return 1 / (i + 1); }, rng), 1);
-      } else if (b.unit === "deaths") {
-        if (rng() < 0.7) bump(pickIndex(rows.length, function (i) { return 1 / Math.sqrt(i + 1); }, rng), 1);
-      } else {
-        bump(pickIndex(rows.length, function () { return 1; }, rng), 1 + Math.floor(rng() * 4));
-      }
-      rows.sort(function (a, b2) { return b2[1] - a[1]; });
-    });
-    return { boards: next, deltas: showDeltas ? deltas : {} };
-  }
   function renderBoards() {
     $("#lbGrid").innerHTML = lb.boards.map(function (b, i) {
       var d = lb.deltas[b.title] || {};
@@ -927,29 +906,24 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
   function renderLbMeta() {
     var badge = $("#lbBadge"), text = $("#lbBadgeText");
     if (lb.mode === "live") { badge.className = "pill live ping"; text.textContent = "Live"; }
-    else if (lb.mode === "sample") { badge.className = "pill demo"; text.textContent = "Live demo"; }
+    else if (lb.mode === "snapshot") { badge.className = "pill demo"; text.textContent = "Not live"; }
     else { badge.className = "pill loading"; text.textContent = "Connecting"; }
     var time = $("#lbTime");
-    if (lb.updatedAt) { time.setAttribute("datetime", new Date(lb.updatedAt).toISOString()); time.textContent = "Updated " + ago(lb.updatedAt); }
-    else { time.removeAttribute("datetime"); time.textContent = "Waiting for the first update…"; }
+    if (lb.mode === "live") time.textContent = "Updated " + ago(lb.updatedAt);
+    else time.textContent = lb.mode === "snapshot" ? (lb.live ? "Connection lost, showing last data" : "Data from 1 January 2027") : "Waiting for the first update…";
     $("#lbHint").textContent = lb.mode === "live"
-      ? "Real stats from " + LB_LABEL + ", refreshed every " + Math.round(LIVE_POLL / 1000) + "s."
-      : "Sample activity, refreshed every " + Math.round(DEMO_TICK / 1000) + "s. Deploy " + LB_LABEL + " for real stats.";
-    $("#lbModeNote").textContent = lb.mode === "sample" ? " Demo feed starts from the 1 January 2027 snapshot." : "";
+      ? "Real server stats, usually updated every few minutes."
+      : "Could not read " + LB_LABEL + ". Retrying every " + Math.round(LIVE_POLL / 1000) + "s.";
+    $("#lbModeNote").textContent = "";
   }
   function readLive() {
     var ctrl = new AbortController();
     var t = setTimeout(function () { ctrl.abort(); }, 6000);
     return fetch(LB_ENDPOINT, { cache: "no-store", headers: { Accept: "application/json" }, signal: ctrl.signal })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(parseLive)
+      .then(function (p) { var b = parseLive(p); if (b) b.at = Date.parse(p.updatedAt) || Date.now(); return b; })
       .catch(function () { return null; })
       .finally(function () { clearTimeout(t); });
-  }
-  function stepDemo(showDeltas) {
-    var res = advance(lb.boards, showDeltas !== false);
-    lb.boards = res.boards; lb.deltas = res.deltas; lb.updatedAt = Date.now(); lb.mode = "sample";
-    renderBoards(); renderLbMeta();
   }
   function sync() {
     if (lb.busy) return Promise.resolve();
@@ -962,11 +936,11 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
         lb.live = true; lb.boards = live;
         /* first live fetch replaces the snapshot — only later polls highlight deltas */
         lb.deltas = wasLive ? diff(prev, live) : {};
-        lb.updatedAt = Date.now(); lb.mode = "live";
+        lb.updatedAt = live.at || Date.now(); lb.mode = "live";
         renderBoards(); renderLbMeta();
-      } else if (!lb.live) {
-        stepDemo(lb.demoTicks > 0);
-        lb.demoTicks++;
+      } else {
+        lb.mode = "snapshot"; lb.deltas = {};
+        renderBoards(); renderLbMeta();
       }
     }).finally(function () {
       lb.busy = false;
@@ -975,12 +949,10 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
   }
   renderBoards(); renderLbMeta(); sync();
   var liveTimer = setInterval(sync, LIVE_POLL);
-  var demoTimer = setInterval(function () { if (!lb.live) { stepDemo(true); lb.demoTicks++; } }, DEMO_TICK);
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { clearInterval(liveTimer); clearInterval(demoTimer); return; }
+    if (document.hidden) { clearInterval(liveTimer); return; }
     sync();
     liveTimer = setInterval(sync, LIVE_POLL);
-    demoTimer = setInterval(function () { if (!lb.live) { stepDemo(true); lb.demoTicks++; } }, DEMO_TICK);
   });
   $("#lbRefresh").addEventListener("click", sync);
   setInterval(function () { if (lb.updatedAt) $("#lbTime").textContent = "Updated " + ago(lb.updatedAt); }, 1000);
@@ -990,26 +962,29 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.1);background:va
   var ids = ["top", "join", "store", "leaderboard", "discord", "youtube"];
   function onScroll() {
     nav.classList.toggle("scrolled", window.scrollY > 24);
-    var probe = window.innerHeight * 0.35, current = ids[0];
-    ids.forEach(function (id) {
-      var elx = document.getElementById(id);
-      if (elx && elx.getBoundingClientRect().top <= probe) current = id;
-    });
-    var doc = document.documentElement;
-    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) current = ids[ids.length - 1];
     $$("[data-nav]").forEach(function (a) {
-      var act = a.getAttribute("data-nav") === current;
+      var act = a.getAttribute("data-nav") === view();
       a.classList.toggle("active", act);
       if (act) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
   }
+  /* one section per page */
+  function view() { var h = location.hash.slice(1); return ids.indexOf(h) > -1 ? h : "top"; }
+  function showView() {
+    var v = view();
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle("show", id === v); });
+    document.body.classList.add("paged");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    onScroll();
+  }
+  window.addEventListener("hashchange", showView);
   var frame = 0;
   window.addEventListener("scroll", function () {
     if (frame) return;
     frame = requestAnimationFrame(function () { frame = 0; onScroll(); });
   }, { passive: true });
   window.addEventListener("resize", onScroll);
-  onScroll();
+  showView();
   function setMenu(open) {
     nav.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
